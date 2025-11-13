@@ -1,0 +1,274 @@
+/*
+ * MultiPurpose addons for Visual Composer
+ */
+ 
+ jQuery(document).ready(function($){
+	$(".speedygallery-custom-js").each(function( index ) {
+		var custom_css = $(this).attr("data-speedygallery-custom-css");
+		$( custom_css ).appendTo( "head" );
+	});
+	
+    $('.speedygallery-team-owl-carousel').each( function() {
+        var $carousel = $(this);
+        $carousel.owlCarousel({
+			dots : $carousel.data("speedygallery-carousel-owl-pagination"),
+			margin : $carousel.data("speedygallery-carousel-owl-margin"),
+			nav : $carousel.data("speedygallery-carousel-owl-navigation"),
+			rtl : $carousel.data("speedygallery-carousel-owl-rtl"),
+			loop: $carousel.data("speedygallery-carousel-owl-loop"),
+			smartSpeed: $carousel.data("speedygallery-carousel-owl-smart-speed"),
+			autoplay : true,
+			autoplayTimeout : $carousel.data("speedygallery-carousel-owl-autoplay"),
+			navText : ['<i class="fa fa-angle-left"></i>','<i class="fa fa-angle-right"></i>'],
+			responsive:{
+				0:{
+					items: $carousel.data("speedygallery-carousel-owl-items-600")
+				},
+				600:{
+					items: $carousel.data("speedygallery-carousel-owl-items-900")
+				},
+				1000:{
+					items: $carousel.data("speedygallery-carousel-owl-items")
+				}
+			}			
+        });
+    });	
+
+    $('.speedygallery-logo-owl-carousel').each( function() {
+        var $carousel = $(this);
+        $carousel.owlCarousel({
+			dots : $carousel.data("speedygallery-logo-owl-pagination"),
+			margin : $carousel.data("speedygallery-logo-owl-margin"),
+			nav : $carousel.data("speedygallery-logo-owl-navigation"),
+			rtl : $carousel.data("speedygallery-logo-owl-rtl"),
+			loop: $carousel.data("speedygallery-logo-owl-loop"),
+			smartSpeed: $carousel.data("speedygallery-logo-owl-smart-speed"),
+			autoplay : true,
+			autoplayTimeout : $carousel.data("speedygallery-logo-owl-autoplay"),
+			navText : ['<i class="fa fa-angle-left"></i>','<i class="fa fa-angle-right"></i>'],
+			responsive:{
+				0:{
+					items: $carousel.data("speedygallery-logo-owl-items-600")
+				},
+				600:{
+					items: $carousel.data("speedygallery-logo-owl-items-900")
+				},
+				1000:{
+					items: $carousel.data("speedygallery-logo-owl-items")
+				}
+			}			
+        });
+    });	
+
+    $('.speedygallery-bp-vc-element-carousel-blog').each( function() {
+        var $carousel = $(this);
+        $carousel.owlCarousel({
+			dots : $carousel.data("speedygallery-blog-carousel-owl-pagination"),
+			margin : $carousel.data("speedygallery-blog-carousel-owl-margin"),
+			nav : $carousel.data("speedygallery-blog-carousel-owl-navigation"),
+			rtl : $carousel.data("speedygallery-blog-carousel-owl-rtl"),
+			loop: $carousel.data("speedygallery-blog-carousel-owl-loop"),
+			smartSpeed: $carousel.data("speedygallery-blog-carousel-owl-smart-speed"),
+			autoplay : true,
+			autoplayTimeout : $carousel.data("speedygallery-blog-carousel-owl-autoplay"),
+			navText : ['<i class="fa fa-angle-left"></i>','<i class="fa fa-angle-right"></i>'],
+			responsive:{
+				0:{
+					items: $carousel.data("speedygallery-blog-carousel-owl-items-600")
+				},
+				600:{
+					items: $carousel.data("speedygallery-blog-carousel-owl-items-900")
+				},
+				1000:{
+					items: $carousel.data("speedygallery-blog-carousel-owl-items")
+				}
+			}			
+        });
+    });
+
+    $('.speedygallery-np-vc-element-carousel-news').each( function() {
+        var $carousel = $(this);
+        $carousel.owlCarousel({
+			dots : $carousel.data("speedygallery-news-carousel-owl-pagination"),
+			margin : $carousel.data("speedygallery-news-carousel-owl-margin"),
+			nav : $carousel.data("speedygallery-news-carousel-owl-navigation"),
+			rtl : $carousel.data("speedygallery-news-carousel-owl-rtl"),
+			loop: $carousel.data("speedygallery-news-carousel-owl-loop"),
+			smartSpeed: $carousel.data("speedygallery-news-carousel-owl-smart-speed"),
+			autoplay : true,
+			autoplayTimeout : $carousel.data("speedygallery-news-carousel-owl-autoplay"),
+			navText : ['<i class="fa fa-angle-left"></i>','<i class="fa fa-angle-right"></i>'],
+			responsive:{
+				0:{
+					items: $carousel.data("speedygallery-news-carousel-owl-items-600")
+				},
+				600:{
+					items: $carousel.data("speedygallery-news-carousel-owl-items-900")
+				},
+				1000:{
+					items: $carousel.data("speedygallery-news-carousel-owl-items")
+				}
+			}			
+        });
+    });
+
+	// ** Gallery **
+	// PrettyPhoto
+    $('.speedygallery-gallery-pp').each( function() {
+        var $gallery_pp = $(this);
+		var social = $gallery_pp.data("speedygallery-gallery-pp-social");
+		if(social == false) { 
+			$("a[data-speedygallery-rel-pp^=\'prettyPhoto\']", this).prettyPhoto({
+				animation_speed : $gallery_pp.data("speedygallery-gallery-pp-speed"),
+				slideshow : $gallery_pp.data("speedygallery-gallery-pp-slideshow"),
+				autoplay_slideshow : $gallery_pp.data("speedygallery-gallery-pp-autoplay"),
+				show_title : $gallery_pp.data("speedygallery-gallery-pp-title"),
+				social_tools: false				
+			});
+		} else {	
+			$("a[data-speedygallery-rel-pp^=\'prettyPhoto\']", this).prettyPhoto({
+				animation_speed : $gallery_pp.data("speedygallery-gallery-pp-speed"),
+				slideshow : $gallery_pp.data("speedygallery-gallery-pp-slideshow"),
+				autoplay_slideshow : $gallery_pp.data("speedygallery-gallery-pp-autoplay"),
+				show_title : $gallery_pp.data("speedygallery-gallery-pp-title")		
+			});	
+		}		
+    });	
+	
+	// Magnific PopUp
+	$('.speedygallery-gallery-magnific-popup').each( function() {
+		$('.speedygallery-gallery-magnific-popup').magnificPopup({type:'image', gallery:{ enabled:true }});
+	});
+	
+	// Light Gallery
+    $('.speedygallery-gallery-lg').each( function() {
+        var $gallery_lg = $(this);
+		$gallery_lg.lightGallery({
+			selector: '.speedygallery-gallery-lg .speedygallery-gallery-lightbox a',
+			mode: $gallery_lg.data("speedygallery-gallery-lg-mode"),
+			speed: $gallery_lg.data("speedygallery-gallery-lg-speed"),
+			thumbnail: $gallery_lg.data("speedygallery-gallery-lg-thumbnail"),
+			controls: $gallery_lg.data("speedygallery-gallery-lg-controls")
+		});
+    });
+	
+	// Gallery Grid with Masonry
+    $('.speedygallery-gallery.speedygallery-gallery-masonry').each( function() {
+		/*
+        var $gallery_masonry = $(this);
+        $gallery_masonry.masonry({	
+			singleMode: true,
+			itemSelector: '.speedygallery-gallery-item'
+        });
+		*/
+		  var $container = $(this).masonry({
+			columnWidth: 1
+		  });
+		  $container.imagesLoaded( function() {
+			$container.masonry();
+		  });		
+    });	
+	
+	// Gallery Caption Height Check
+	$('.speedygallery-gallery-columns-2 .speedygallery-gallery-caption').each( function() {
+		var CaptionHeight = $( this ).height();
+		if (CaptionHeight > 40 && CaptionHeight < 60){
+			$(this).parent().parent().addClass('speedygallery-gallery-caption-2-line');
+		} else if ( CaptionHeight >= 60) {
+			$(this).parent().parent().addClass('speedygallery-gallery-caption-3-line');
+		}
+	});	
+	$('.speedygallery-gallery-columns-3 .speedygallery-gallery-caption').each( function() {
+		var CaptionHeight = $( this ).height();
+		if (CaptionHeight > 20 && CaptionHeight < 50){
+			$(this).parent().parent().addClass('speedygallery-gallery-caption-2-line');
+		} else if ( CaptionHeight >= 50) {
+			$(this).parent().parent().addClass('speedygallery-gallery-caption-3-line');
+		}
+	});
+	
+	// Social Share
+    $('.speedygallery-gallery-share-image').on( "click", function() {
+        var $share_popup = $(this);
+		var img_link = $share_popup.data("speedygallery-gallery-share-link");
+		var img_caption = $share_popup.data("speedygallery-gallery-share-caption");
+		var facebook_share = '<a target="_blank" href="http://www.facebook.com/sharer.php?caption=' + img_caption + '&description=' + img_caption + '&u=' + img_link + '&picture=' + img_link + '"><i class="fa fa-facebook"></i></a>';
+		var google_plus_share = '<a target="_blank" href="https://plus.google.com/share?url=' + img_link + '" title="' + img_caption + '"><i class="fa fa-google-plus"></i></a>';
+		var twitter_share = '<a target="_blank" href="http://twitter.com/home?status=' + img_link + '" title="' + img_caption + '"><i class="fa fa-twitter"></i></a>';
+		var linkedin_share = '<a target="_blank" href="http://www.linkedin.com/shareArticle?mini=true&amp;url=' + img_link + '" title="' + img_caption + '"><i class="fa fa-linkedin"></i></a>';
+		var pinterest_share = '<a target="_blank" href="http://pinterest.com/pin/create/button/?url=' + img_link + '&description=' + img_caption + '"><i class="fa fa-pinterest"></i></a>';
+		var close_share_popup = '<a class="speedygallery-gallery-social-share-popup">x</a>';
+		$( "body" ).append( '<div class="speedygallery-gallery-social-share-container" style="display:none"><div class="speedygallery-gallery-social-share-container-content">' + facebook_share + ' ' + google_plus_share + '  ' + twitter_share + '  ' + linkedin_share + '  ' + pinterest_share + ' </div>' + close_share_popup + '</div>' );
+		$( ".speedygallery-gallery-social-share-container" ).fadeIn(500);
+		$('.speedygallery-gallery-social-share-popup').on( "click", function() {
+			$(this).parent().fadeOut("normal", function() {
+					$(this).remove();
+			});						
+		});	
+    });
+
+	// Maps
+    $('.speedygallery-gmaps').each( function() {
+        var $maps = $(this);
+		var mp_id = $maps.data("speedygallery-map-id");
+		var mp_type = $maps.data("speedygallery-map-type");
+		var mp_latidude = $maps.data("speedygallery-map-latidude");
+		var mp_longitude = $maps.data("speedygallery-map-longitude");
+		var mp_zoom = $maps.data("speedygallery-map-zoom");
+		var mp_messagge = $maps.data("speedygallery-map-messagge");
+		var mp_marker = $maps.data("speedygallery-map-marker");
+		var mp_marker_image = $maps.data("speedygallery-map-marker-image");
+		var mp_zoomcontrol = $maps.data("speedygallery-map-zoomcontrol");
+		var mp_scalecontrol = $maps.data("speedygallery-map-scalecontrol");
+		var mp_streetviewcontrol = $maps.data("speedygallery-map-streetviewcontrol");
+		var mp_rotatecontrol = $maps.data("speedygallery-map-rotatecontrol");
+		var mp_maptypecontrol = $maps.data("speedygallery-map-maptypecontrol");
+		var mp_pancontrol = $maps.data("speedygallery-map-pancontrol");
+		var mp_overviewmapcontrol = $maps.data("speedygallery-map-overviewmapcontrol");
+        function initializeGoogleMap() {
+     
+              var myLatlng = new google.maps.LatLng(mp_latidude,mp_longitude);
+              var myOptions = {
+                center: myLatlng, 
+                zoom: mp_zoom,
+                mapTypeId: google.maps.MapTypeId.mp_type,
+				panControl: mp_pancontrol,
+				zoomControl: mp_zoomcontrol,
+				mapTypeControl: mp_maptypecontrol,
+				scaleControl: mp_scalecontrol,
+				streetViewControl: mp_streetviewcontrol,
+				overviewMapControl: mp_overviewmapcontrol,
+				rotateControl: mp_rotatecontrol		
+              };
+              var map = new google.maps.Map(document.getElementById(mp_id), myOptions);
+
+              var contentString = mp_messagge;
+              var infowindow = new google.maps.InfoWindow({
+                  content: contentString
+              });
+			  
+              if(mp_marker == 'on') {
+				var marker = new google.maps.Marker({
+					position: myLatlng,				  
+				}); 
+			  } else {
+	              var marker = new google.maps.Marker({
+                  position: myLatlng,			  
+				  icon: mp_marker_image
+				});  
+			  }
+               
+              google.maps.event.addListener(marker, "click", function() {
+                  infowindow.open(map,marker);
+              });
+               
+              marker.setMap(map);
+             
+          }
+          initializeGoogleMap();
+    });	
+
+	
+	
+	
+ });
